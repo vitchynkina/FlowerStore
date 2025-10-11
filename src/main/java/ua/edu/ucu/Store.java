@@ -1,9 +1,13 @@
+/**
+ * Store
+ */
+
 package ua.edu.ucu;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Store {
+public final class Store {
     private List<FlowerBucket> buckets = new ArrayList<>();
 
     public void addBucket(FlowerBucket bucket) {
