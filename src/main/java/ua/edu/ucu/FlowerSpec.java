@@ -23,9 +23,11 @@ public final class FlowerSpec {
      * @param inputType        the type of the flower
      * @param inputSepalLength the sepal length of the flower
      */
-    public FlowerSpec(final FlowerColor inputColor,
-                      final FlowerType inputType,
-                      final Double inputSepalLength) {
+    public FlowerSpec(
+        final FlowerColor inputColor,
+        final FlowerType inputType,
+        final Double inputSepalLength
+        ) {
         this.color = inputColor;
         this.type = inputType;
         this.sepalLength = inputSepalLength;
