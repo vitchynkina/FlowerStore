@@ -23,10 +23,10 @@ public enum FlowerColor {
     /**
      * Creates a {@code FlowerColor} enum constant with its hex code.
      *
-     * @param code the hexadecimal color code
+     * @param colorCode the hexadecimal color code
      */
-    FlowerColor(final String code) {
-        this.code = code;
+    FlowerColor(final String colorCode) {
+        this.code = colorCode;
     }
 
     /**
