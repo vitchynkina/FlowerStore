@@ -23,7 +23,7 @@ public final class Store {
     }
 
     /**
-     * Finds all buckets that contain at least one flower matching the given spec.
+     * Finds all buckets that contain at least one flower matching spec.
      *
      * @param spec the flower specification to search for
      * @return list of buckets that satisfy the specification (may be empty)

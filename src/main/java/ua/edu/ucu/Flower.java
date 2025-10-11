@@ -1,3 +1,6 @@
+/**
+ * Flower
+ */
 package ua.edu.ucu;
 
 import lombok.AllArgsConstructor;
