@@ -19,25 +19,24 @@ public final class FlowerSpec {
     /**
      * Creates a new {@code FlowerSpec} with given attributes.
      *
-     * @param color        the color of the flower
-     * @param type         the type of the flower
-     * @param sepalLength  the sepal length of the flower
+     * @param inputColor       the color of the flower
+     * @param inputType        the type of the flower
+     * @param inputSepalLength the sepal length of the flower
      */
-    public FlowerSpec(
-        final FlowerColor color,
-        final FlowerType type,
-        final Double sepalLength
-        ) {
-        this.color = color;
-        this.type = type;
-        this.sepalLength = sepalLength;
+    public FlowerSpec(final FlowerColor inputColor,
+                      final FlowerType inputType,
+                      final Double inputSepalLength) {
+        this.color = inputColor;
+        this.type = inputType;
+        this.sepalLength = inputSepalLength;
     }
 
     /**
      * Checks whether the current spec matches another flower spec.
      *
      * @param actual the flower spec to compare with
-     * @return {@code true} if all non-null attributes match, {@code false} otherwise
+     * @return {@code true} if all non-null attributes match,
+     *         {@code false} otherwise
      */
     public boolean matches(final FlowerSpec actual) {
         if (color != null && color != actual.color) {
