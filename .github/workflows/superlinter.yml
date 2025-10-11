@@ -8,7 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: read
       statuses: write
     steps:
       - name: Checkout
@@ -24,4 +23,8 @@ jobs:
 
           VALIDATE_JAVA: true
           LINTER_RULES_PATH: .
-          JAVA_FILE_NAME: checkstyle.xml
+          JAVA_CHECKSTYLE_CONFIG_FILE: checkstyle.xml
+
+          OUTPUT_DETAILS: detailed
+
+          FILTER_REGEX_EXCLUDE: "(^|/)(target|build|out)/"
