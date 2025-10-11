@@ -1,42 +1,60 @@
 package ua.edu.ucu;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
-public class FlowerSpecTest {
-    private static Random RANDOM = new Random();
-    private static int MAX_SEPAL = 50;
+/**
+ * Tests for {@link FlowerSpec}.
+ */
+public final class FlowerSpecTest {
 
+    /** Random generator for test data. */
+    private static final Random random = new Random();
+    /** Upper bound (exclusive) for random sepal length. */
+    private static final int maxSepal = 50;
+
+    /** Example sepal length for matchesAnything() case 1. */
+    private static final double exSepal1 = 10.0;
+    /** Example sepal length for matchesAnything() case 2. */
+    private static final double exSepal2 = 7.0;
+    /** Offset used to ensure search and actual sepal differ. */
+    private static final int sepalsOffset = 10;
+    /** Delta to shift actual sepal away from search. */
+    private static final double sepalsDelta = 1.0;
+
+    /** Exact match by all fields should return true. */
     @Test
     public void matchesExactMatch() {
-        Double sepal = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search =
+        final double sepal = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search =
             new FlowerSpec(FlowerColor.RED, FlowerType.ROSE, sepal);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.RED, FlowerType.ROSE, sepal);
 
         Assertions.assertTrue(search.matches(actual));
     }
 
+    /** Match by color only should return true. */
     @Test
     public void matchesColor() {
-        Double sepalActual = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search =
+        final double sepalActual = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search =
             new FlowerSpec(FlowerColor.YELLOW, null, null);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.YELLOW, FlowerType.TULIP, sepalActual);
 
         Assertions.assertTrue(search.matches(actual));
     }
 
+    /** Match by type only should return true. */
     @Test
     public void matchesType() {
-        Double sepalActual = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search =
+        final double sepalActual = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search =
             new FlowerSpec(null, FlowerType.CHAMOMILE, null);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(
                 FlowerColor.WHITE,
                 FlowerType.CHAMOMILE,
@@ -46,58 +64,65 @@ public class FlowerSpecTest {
         Assertions.assertTrue(search.matches(actual));
     }
 
+    /** Match by sepal length only should return true. */
     @Test
     public void matchesSepal() {
-        Double sepal = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search = new FlowerSpec(null, null, sepal);
-        FlowerSpec actual =
+        final double sepal = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search = new FlowerSpec(null, null, sepal);
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.BLUE, FlowerType.ROSE, sepal);
 
         Assertions.assertTrue(search.matches(actual));
     }
 
+    /** Null search spec (anything) should match any actual spec. */
     @Test
     public void matchesAnything() {
-        FlowerSpec search =
+        final FlowerSpec search =
             new FlowerSpec(null, null, null);
-        FlowerSpec actual1 =
-            new FlowerSpec(FlowerColor.RED, FlowerType.ROSE, 10.0);
-        FlowerSpec actual2 =
-            new FlowerSpec(FlowerColor.WHITE, FlowerType.TULIP, 7.0);
+        final FlowerSpec actual1 =
+            new FlowerSpec(FlowerColor.RED, FlowerType.ROSE, exSepal1);
+        final FlowerSpec actual2 =
+            new FlowerSpec(FlowerColor.WHITE, FlowerType.TULIP, exSepal2);
 
         Assertions.assertTrue(search.matches(actual1));
         Assertions.assertTrue(search.matches(actual2));
     }
 
+    /** Different color should not match. */
     @Test
     public void notMatchColorDiffers() {
-        Double sepal = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search =
+        final double sepal = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search =
             new FlowerSpec(FlowerColor.RED, FlowerType.ROSE, sepal);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.WHITE, FlowerType.ROSE, sepal);
 
         Assertions.assertFalse(search.matches(actual));
     }
 
+    /** Different type should not match. */
     @Test
-    public void notMatchtypeDiffers() {
-        Double sepal = (double) (RANDOM.nextInt(MAX_SEPAL) + 1);
-        FlowerSpec search =
+    public void notMatchTypeDiffers() {
+        final double sepal = (double) (random.nextInt(maxSepal) + 1);
+        final FlowerSpec search =
             new FlowerSpec(FlowerColor.YELLOW, FlowerType.TULIP, sepal);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.YELLOW, FlowerType.ROSE, sepal);
 
         Assertions.assertFalse(search.matches(actual));
     }
 
+    /** Different sepal length should not match. */
     @Test
     public void notMatchSepalLengthDiffers() {
-        Double sepalSearch = (double) (RANDOM.nextInt(MAX_SEPAL) + 10);
-        Double sepalActual = sepalSearch + 1.0;
-        FlowerSpec search =
+        final double sepalSearch =
+            (double) (random.nextInt(maxSepal) + sepalsOffset);
+        final double sepalActual = sepalSearch + sepalsDelta;
+
+        final FlowerSpec search =
             new FlowerSpec(FlowerColor.BLUE, FlowerType.TULIP, sepalSearch);
-        FlowerSpec actual =
+        final FlowerSpec actual =
             new FlowerSpec(FlowerColor.BLUE, FlowerType.TULIP, sepalActual);
 
         Assertions.assertFalse(search.matches(actual));
