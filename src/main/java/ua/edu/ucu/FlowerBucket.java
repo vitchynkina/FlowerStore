@@ -19,4 +19,9 @@ public class FlowerBucket {
             .mapToDouble(pack -> pack.getPrice())
             .sum();
     }
+
+    public boolean contains(FlowerSpec spec) {
+        return flowerPacks.stream()
+            .anyMatch(pack -> pack.consists(spec));
+    }
 }

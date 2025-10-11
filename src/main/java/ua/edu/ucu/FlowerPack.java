@@ -15,4 +15,9 @@ public class FlowerPack {
     public double getPrice() {
         return flower.getPrice() * quantity;
     }
+
+    public boolean consists(FlowerSpec spec) {
+        FlowerSpec actualSpec = this.getFlower().getSpec();
+        return spec.matches(actualSpec);
+    }
 }

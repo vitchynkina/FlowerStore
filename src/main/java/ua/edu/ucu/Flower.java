@@ -24,4 +24,8 @@ public class Flower {
     public String getColor() {
         return color.getCode();
     }
+
+    public FlowerSpec getSpec() {
+        return new FlowerSpec(color, flowerType, sepalLength);
+    }
 }
