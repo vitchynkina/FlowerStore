@@ -1,0 +1,27 @@
+name: Super Linter
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      statuses: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Super Linter
+        uses: super-linter/super-linter@v8.2.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          VALIDATE_JAVA: true
+          LINTER_RULES_PATH: .
+          JAVA_FILE_NAME: checkstyle.xml
